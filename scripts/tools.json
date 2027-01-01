@@ -1,0 +1,147 @@
+{
+  "version": "0.8.0",
+  "tools": [
+    {
+      "id": "page.http",
+      "capabilities": [
+        "page_read"
+      ],
+      "description": "Read an HTTP page and extract visible text",
+      "version": "0.8.0",
+      "priority": 10,
+      "entrypoint": "tool_first.builtins:read_page_http",
+      "argument_schema": {
+        "required": {
+          "url": "string"
+        },
+        "optional": {
+          "max_bytes": "integer",
+          "timeout": "number",
+          "min_chars": "integer",
+          "required_text": "string",
+          "allow_private": "boolean"
+        }
+      }
+    },
+    {
+      "id": "page.browser",
+      "capabilities": [
+        "page_read"
+      ],
+      "description": "Render a page using an installed Chrome, Chromium, or Edge",
+      "version": "0.8.0",
+      "priority": 20,
+      "entrypoint": "tool_first.builtins:read_page_browser",
+      "required_executable": "browser",
+      "argument_schema": {
+        "required": {
+          "url": "string"
+        },
+        "optional": {
+          "browser_timeout": "number",
+          "render_wait_ms": "integer",
+          "min_chars": "integer",
+          "required_text": "string",
+          "allow_private": "boolean"
+        }
+      }
+    },
+    {
+      "id": "archive.zip",
+      "capabilities": [
+        "local_files",
+        "archive_inspect"
+      ],
+      "description": "Inspect and optionally extract a ZIP archive",
+      "version": "0.8.0",
+      "priority": 10,
+      "suffixes": [
+        ".zip"
+      ],
+      "entrypoint": "tool_first.builtins:inspect_zip",
+      "argument_schema": {
+        "required": {
+          "path": "string"
+        },
+        "optional": {
+          "extract_to": "string"
+        }
+      }
+    },
+    {
+      "id": "file.text",
+      "capabilities": [
+        "local_files",
+        "text_read"
+      ],
+      "description": "Read and verify a UTF-8 or explicitly encoded text file",
+      "version": "0.8.0",
+      "priority": 20,
+      "suffixes": [
+        ".txt",
+        ".md",
+        ".py",
+        ".json",
+        ".yaml",
+        ".yml",
+        ".csv",
+        ".html",
+        ".log"
+      ],
+      "entrypoint": "tool_first.builtins:read_text",
+      "argument_schema": {
+        "required": {
+          "path": "string"
+        },
+        "optional": {
+          "encoding": "string",
+          "max_bytes": "integer"
+        }
+      }
+    },
+    {
+      "id": "document.markdown",
+      "output_suffixes": [
+        ".md"
+      ],
+      "capabilities": [
+        "doc_generation"
+      ],
+      "description": "Generate a Markdown document with verifiable content",
+      "version": "0.8.0",
+      "priority": 10,
+      "entrypoint": "tool_first.builtins:write_markdown",
+      "argument_schema": {
+        "required": {
+          "output": "string",
+          "body": "string"
+        },
+        "optional": {
+          "title": "string"
+        }
+      }
+    },
+    {
+      "id": "document.csv",
+      "output_suffixes": [
+        ".csv"
+      ],
+      "capabilities": [
+        "doc_generation"
+      ],
+      "description": "Generate a CSV table and verify the cells",
+      "version": "0.8.0",
+      "priority": 20,
+      "entrypoint": "tool_first.builtins:write_csv",
+      "argument_schema": {
+        "required": {
+          "output": "string",
+          "rows": "array"
+        },
+        "optional": {
+          "fieldnames": "array"
+        }
+      }
+    }
+  ]
+}
